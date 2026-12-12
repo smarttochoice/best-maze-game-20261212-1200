@@ -1,0 +1,30 @@
+/* PULSEPATH page shell: center the 1280x720 canvas on a deep-navy bench. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #050b18; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+main { padding: 10px; }
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  max-width: 98vw;
+  height: auto;
+  aspect-ratio: 1280 / 720;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #1d3a5f, 0 18px 60px rgba(0, 229, 255, 0.14);
+  background: #071224;
+  cursor: pointer;
+}
+.hint {
+  margin: 8px 2px 0;
+  color: #7fa6c9;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}

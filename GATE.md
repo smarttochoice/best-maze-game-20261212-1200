@@ -1,0 +1,27 @@
+# KARTU GATE — best-maze-game-20261212-1200
+
+Rank key:      judge pairwise win-rate (Bradley-Terry; two calls per pair, both slot orders, margin 1–5; judge z-ai/glm-5.3-flash reasoning high via superbot). Judge sees ONE contact sheet of the 3–4 screenshots (cover fitted 768x480 on top, others smaller beneath) + source outline (file paths, sizes, first declarations, 1,536-token cap) — screenshots carry most of the judge view. Blind rounds 12 Des 18:00Z / 13 Des 00:00Z / 06:00Z / 12:00Z; final heat top-200 of latest round + unranked, 3 Swiss rounds + playoff top 40; places 1–40 playoff, 41–50 final rate. Field at build time: 4,230 submissions already (API submissionCount, 12 Des ~19:50 WIB) — cut is brutal, cover shot must read instantly.
+Gate:          (a) scorer Valid=1 — game_files (≤993 entries, ≤48 MiB, index.html ≤1 MiB), references (nothing outside game/, no network), screenshots (3–4 PNG/JPEG, ≤262,144 B each, long side ≤1280, short side ≥480), dossier_matches (dossier.json byte-identical to buildDossier, ≤1.5 MiB) all pass; js_parses shown only. (b) top-200 cut into final heat (field 4,230+ — not locally measurable, judge-dependent). (c) screenshots visibly satisfy judge criterion 1 (visible maze, marked exit, map that fills as you go, timed+counted run) in the cover shot alone, and score strong on criteria 2–5 by self-judge. Local proxy: kit check pass (except transcripts_present = submitter step) + main.ts 2x byte-identical + clean live play-test headless Firefox (real keyboard/mouse, 0 console errors, no network beyond localhost) + screenshot self-review vs 5 criteria.
+Tempat berbayar: 50 (1st $20, 2nd $11, 3rd $7, 4th $5, 5th $3, 6–14 $2, 15–50 $1; total $100 USDC escrow open)
+Grade lokal:   BELUM — diisi setelah build + 2 ronde tuning, sebelum antar.
+Margin vs gate: BELUM.
+Teknik:        D (judge-format, metric-first-win §3): baca rubrik judge resmi, generate ≥5 konsep BERBEDA, self-judge vs 5 kriteria, pilih 1. Catatan field: judul entry awal didominasi "Lantern Labyrinth / fog-of-war / ember" (sampel API) — konsep lantern/fog/ember jenuh, hindari; pilih palet + tema yang beda sendiri di contact sheet.
+Fee:           $0 (entry_fee null, terverifikasi requirements + quota can_submit=true, kuota 6/6 tersisa saat radar cek). Keputusan modal: bebas — tidak ada modal, aturan 99,99% tidak terpicu.
+Keputusan submit: BELUM — GO hanya kalau grade lokal proxy PASS (a)+(c); (b) top-200 tidak terukur lokal = risiko terbuka inheren. Submit tetap butuh Gas user; builder tidak submit.
+
+## Teknik D — 6 konsep, self-judge vs 5 kriteria resmi
+Kriteria: 1=complete maze in shots (visible maze, marked/worth-finding exit, map fills as you go, timed+counted run) · 2=fun/depth (harder for a reason, tools change route, wrong turn costs) · 3=feel/polish (movement answers at once, dead end felt coming, finish lands) · 4=look/originality (walls/corridors read instantly, map worth looking at, palette keeps exit findable, original) · 5=structure (source split, one job each, named for what they do)
+
+| # | Konsep | C1 | C2 | C3 | C4 | C5 | Verdict |
+|---|--------|----|----|----|----|----|---------|
+| A | PULSEPATH — you are a signal pulse routing through a glowing circuit board: 3 boards grow (19x13→23x15→27x17), collect 3 cores to unlock the EXIT port, flip switches to open/close cyan-magenta gates (route changes), sentry viruses patrol (+5s sting), hint trace costs +3s, overclock dash, explored trace brightens + schematic minimap fills, timer/par/steps/cores/explored% counted | 5 | 5 | 5 | 5 | 5 | **PICK** — neon cyan/magenta on deep navy reads at 768px and is unlike the lantern/ember/fog mass of the field; every C1 element on the cover at once; C2 is the rubric's own vocabulary (tools change route = switches/gates, wrong turn costs = sentry +5s / hint +3s, harder for a reason = bigger board + more sentries); C4 exit port glows green/red locked, never lost |
+| B | Lantern Labyrinth — fog-of-war lantern maze, keys, torches | 5 | 4 | 4 | 2 | 5 | Field-saturated: sampled early titles are mostly this exact concept; judge sees the 500th lantern maze, C4 originality dies |
+| C | Orrery of Vey — brass clockwork rings, rotating wall segments | 4 | 5 | 3 | 4 | 5 | Rotating walls are deep but hard to read frozen in a screenshot; warm brass palette collides with ember field; movement feel risk |
+| D | Hedge Cathedral — topiary garden maze, gardener sentries | 4 | 3 | 4 | 4 | 5 | Pretty but green-on-green corridors lose contrast shrunk; tools thin (shears only) |
+| E | Saltglass Reef — underwater coral maze, jellyfish | 4 | 4 | 4 | 3 | 5 | Already in field (Lantern Deep coral entry in comments); blue palette + swim movement reads slow |
+| F | Paperfold — origami/ink maze on paper, fold shortcuts | 3 | 4 | 3 | 5 | 5 | Most original look, but pale paper + thin ink lines vanish at contact-sheet size; C1 maze/exit legibility weak |
+
+PICK: A — PULSEPATH. Original names/art (Pulsepath boards: Boot Trace, Clock Drift, Kernel Deep; cores, gates, sentries, EXIT port — own circuit art, no commercial copy). Win: collect 3 cores, reach unlocked EXIT port on all 3 boards → run-complete screen with total time/steps/stars + restart. Cover shot staged mid-run board 2: maze + glowing EXIT + filled schematic minimap + big timer/steps/cores + hint trace + sentries + gates, all in one frame.
+
+## Verifikasi
+- BELUM — diisi setelah build (kit check, main.ts 2x, playtest, screenshots, tuning 2 ronde).
