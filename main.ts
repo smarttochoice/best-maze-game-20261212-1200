@@ -175,3 +175,12 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// PULSEPATH entrypoint note, written by the submitter session: the game itself
+// lives under game/ as plain browser files; this entrypoint only builds the
+// dossier the grader reads, and it must stay deterministic across runs.
+export const pulsepathEntry = {
+  title: "PULSEPATH",
+  boards: ["Boot Trace", "Clock Drift", "Kernel Deep"],
+  coresPerBoard: 3,
+} as const;
